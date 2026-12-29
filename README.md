@@ -7,7 +7,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7%2B-orange)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.1xx-green)
 ![Docker](https://img.shields.io/badge/Docker-ready-blue)
-![pytest](https://img.shields.io/badge/tests-122%20passing-brightgreen)
+![pytest](https://img.shields.io/badge/tests-128%20passing-brightgreen)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
 ![ruff](https://img.shields.io/badge/linting-ruff-purple)
 [![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Fraud%20in%20Dollars%2C%20Not%20AUC-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/brunoramosmartins/fraud-detection-in-dollars-not-auc)
@@ -38,6 +38,33 @@ comparison.
 > No data leakage: v2 encoders are fit on the train partition only and frozen
 > into the artifact. Per-prediction explanations via native TreeSHAP
 > (`scripts/shap_analysis.py`).
+
+### What the Threshold Is Worth
+
+Same model, same scores: only the decision threshold changes. Choosing it by cost
+instead of using the default 0.5 cuts the expected loss by **56%** (95% CI 52–61%).
+
+| On the 42 validation days | Threshold 0.003 | Default 0.5 |
+|---|---|---|
+| Expected loss (95% CI) | **$174,832** ($156,710–$193,460) | $399,670 ($353,376–$449,266) |
+| Frauds missed, out of 4,064 | 625 | 2,262 |
+| Legitimate transactions flagged | 13.8% | 0.3% |
+
+The result depends on the assumed cost of a false alarm, $5 here:
+
+| Cost of a false alarm | $1 | $5 | $10 | $20 | $50 |
+|---|---|---|---|---|---|
+| Loss cut with the best threshold for that cost | 77% | 56% | 43% | 28% | 11% |
+
+- **Intervals** resample whole days, because transactions on the same day are not
+  independent. They cover sampling variation, not future drift.
+- **Out of sample:** the threshold chosen on the first 21 days (0.004) cuts the loss
+  by 59% (95% CI 53–64%) on the next 21.
+- **Fixed threshold:** above $19.65 per false alarm, keeping 0.003 loses more than 0.5.
+
+Reproduce with `python scripts/threshold_loss_curve.py`, which needs the Kaggle files
+and a trained model. The full output is in
+[`artifacts/evaluation/threshold_loss_curve.json`](artifacts/evaluation/threshold_loss_curve.json).
 
 ### Kaggle Results (Phases 8–10)
 
