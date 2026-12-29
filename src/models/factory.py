@@ -41,13 +41,13 @@ def get_model(model_name: str, config: Dict[str, Any]) -> Any:
                 ("scaler", StandardScaler(with_mean=True, with_std=True)),
                 (
                     "clf",
+                    # L2 is the default penalty. scikit-learn 1.10 removed the
+                    # `penalty` and `n_jobs` arguments, so neither is passed.
                     LogisticRegression(
-                        penalty="l2",
                         C=lr_params.get("C", 1.0),
                         class_weight="balanced",
                         max_iter=lr_params.get("max_iter", 1000),
                         solver="lbfgs",
-                        n_jobs=-1,
                         random_state=lr_params.get("random_state", 42),
                     ),
                 ),

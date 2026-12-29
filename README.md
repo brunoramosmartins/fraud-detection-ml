@@ -7,7 +7,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7%2B-orange)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.1xx-green)
 ![Docker](https://img.shields.io/badge/Docker-ready-blue)
-![pytest](https://img.shields.io/badge/tests-122%20passing-brightgreen)
+![pytest](https://img.shields.io/badge/tests-128%20passing-brightgreen)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
 ![ruff](https://img.shields.io/badge/linting-ruff-purple)
 [![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Fraud%20in%20Dollars%2C%20Not%20AUC-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/brunoramosmartins/fraud-detection-in-dollars-not-auc)
