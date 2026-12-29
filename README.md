@@ -44,6 +44,13 @@ comparison.
 Same model, same scores: only the decision threshold changes. Choosing it by cost
 instead of using the default 0.5 cuts the expected loss by **56%** (95% CI 52–61%).
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/figures/threshold_loss.narrow.dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/figures/threshold_loss.narrow.light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/threshold_loss.wide.dark.svg">
+  <img src="docs/figures/threshold_loss.wide.light.svg" alt="Expected loss by alert threshold. At 0.003 the model loses $175K, against $400K at the default 0.5, but it flags 13.8% of legitimate transactions instead of 0.3%.">
+</picture>
+
 | On the 42 validation days | Threshold 0.003 | Default 0.5 |
 |---|---|---|
 | Expected loss (95% CI) | **$174,832** ($156,710–$193,460) | $399,670 ($353,376–$449,266) |
